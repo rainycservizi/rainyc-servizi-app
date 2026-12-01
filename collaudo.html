@@ -331,6 +331,25 @@ tr.r.menu td { background:var(--hover) !important; }
 tr.r.hit td { animation:hit 2.6s ease-out; }
 @keyframes hit { 0%, 55% { background:color-mix(in srgb, var(--accent) 26%, var(--panel)); } 100% { background:transparent; } }
 .tools input#num { width:4.8em; padding:0 8px; }
+/* «Cerca»: words from any week; the list is a panel on screen only (.pop is never printed) */
+.tools input#cerca { width:12em; padding:0 10px; font:500 14px/1 inherit; font-family:inherit; }
+.pop.cerca { width:1000px; top:70px; left:50%; transform:translateX(-50%); max-height:calc(100vh / var(--z, 1) - 90px); overflow:auto; }
+.pop.cerca .ch { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 8px; }
+.pop.cerca .ch .ph { margin:0; }
+.pop.cerca .lead { margin:0 0 10px; color:var(--dim); font-size:13px; line-height:1.45; }
+.pop.cerca .lead b { color:var(--fg); }
+.pop.cerca table { width:100%; border-collapse:collapse; font-size:13px; }
+.pop.cerca th { position:static; text-align:left; font:600 11px/1 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--dim); padding:4px 8px; border-bottom:1px solid var(--line2); white-space:nowrap; }
+.pop.cerca td { padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+.pop.cerca td.d, .pop.cerca td.dim { white-space:nowrap; }
+.pop.cerca td.dim { color:var(--dim); }
+.pop.cerca td.n { font:600 12px/1.5 var(--mono); color:var(--dim); white-space:nowrap; }
+.pop.cerca td.op { font-weight:650; white-space:nowrap; }
+.pop.cerca tr.go { cursor:pointer; }
+.pop.cerca tr.go:hover td { background:var(--accent-soft); }
+.pop.cerca button.go { appearance:none; border:0; background:none; padding:0; margin:0; font:inherit; font-weight:650; color:inherit; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+.pop.cerca button.go:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:3px; }
+.pop.cerca tr.grp td { padding-top:14px; font:600 11px/1 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--dim); border-bottom:1px solid var(--line2); }
 .rmenu { position:fixed; z-index:60; min-width:270px; max-width:min(360px, calc(100vw / var(--z, 1) - 16px)); margin:0; padding:6px; background:var(--panel); border:1px solid var(--line2); border-radius:8px; box-shadow:var(--pop); font-size:14px; }
 .rmenu .hd { padding:6px 10px 8px; border-bottom:1px solid var(--line); margin-bottom:4px; font-size:12.5px; color:var(--dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .rmenu .hd b { font-family:var(--mono); color:var(--fg); }
@@ -428,7 +447,7 @@ tr.r.hit td { animation:hit 2.6s ease-out; }
 <body>
 <div class="top" id="top">
   <header class="appbar">
-    <div class="brand" id="brand" title="Built by Caruso · pagina costruita 2026-11-27 22:08 UTC · 2739f7d"><span class="mk">Rai · NY</span><span class="nm">RAI NYC Servizi</span><span class="pg" data-i18n>Collaudo</span></div>
+    <div class="brand" id="brand" title="Built by Caruso · pagina costruita 2026-12-01 19:05 UTC · ab17f63"><span class="mk">Rai · NY</span><span class="nm">RAI NYC Servizi</span><span class="pg" data-i18n>Collaudo</span></div>
     <nav class="hright" id="hright" aria-label="Pagine">
       <button type="button" class="icbtn" id="theme" aria-label="Tema" title="Tema" aria-haspopup="menu" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.9 2-2 0-.6-.2-1-.5-1.4-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.2A4.8 4.8 0 0 0 22 9.6C22 5.8 17.5 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1"/><circle cx="10.5" cy="7.5" r="1.1"/><circle cx="15" cy="7.5" r="1.1"/><circle cx="17.5" cy="11.5" r="1.1"/></svg>
@@ -452,6 +471,7 @@ tr.r.hit td { animation:hit 2.6s ease-out; }
       <button type="submit" class="btn" data-i18n>Vai</button>
       <button type="button" class="btn" id="today" title="Settimana corrente" aria-label="Settimana corrente" data-i18n-attr="title|aria-label" data-i18n>Oggi</button>
       <label class="wk" data-i18n-attr="title" title="Vai alla riga con questo numero">N. <input type="text" id="num" inputmode="numeric" pattern="\d{1,9}" placeholder="6712" autocomplete="off" aria-label="Numero di riga" data-i18n-attr="aria-label"></label>
+      <label class="wk" data-i18n-attr="title" title="Cerca in tutte le settimane: titolo, giornalista, rete, edizione, operatore, note"><input type="text" id="cerca" maxlength="120" placeholder="Cerca…" autocomplete="off" spellcheck="false" aria-label="Cerca nel collaudo" data-i18n-attr="aria-label|placeholder" aria-controls="cerca-pop" aria-expanded="false"></label>
     </div>
     <span class="sep" aria-hidden="true"></span>
     <div class="grp">
@@ -465,6 +485,11 @@ tr.r.hit td { animation:hit 2.6s ease-out; }
     <button type="button" class="btn" id="export" aria-expanded="false" aria-controls="export-pop" data-i18n>Esporta</button>
     <button type="button" class="btn pri" id="print" data-i18n><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6V2h8v4M4 12H2.5V7h11v5H12M4.5 10h7v4h-7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Stampa</button>
   </form>
+  <div class="pop cerca" id="cerca-pop" role="dialog" aria-labelledby="cerca-h" hidden>
+    <div class="ch"><h2 class="ph" id="cerca-h" data-i18n>Risultati della ricerca</h2><button type="button" class="btn" id="cerca-close" data-i18n>Chiudi</button></div>
+    <p class="lead" id="cerca-sum" role="status" aria-live="polite"></p>
+    <div id="cerca-list"></div>
+  </div>
   <div class="pop export" id="export-pop" hidden>
     <p class="lead" data-i18n>Un giorno, tutto il lavoro come sul collaudo: di tutti, oppure di un giornalista o di un operatore. Esporta quel giorno, oppure aggiungi altri giorni, ognuno con il suo ordine.</p>
     <div class="row2">
@@ -598,7 +623,7 @@ var PAGE_FORM = "./" || APP_BASE;
 var PAGE_COLLAUDO = "./collaudo.html" || APP_BASE + "/collaudo";
 var PAGE_GESTIONE = "./gestione.html" || APP_BASE + "/gestione";
 var PAGE_MENSILE = "./mensile.html" || APP_BASE + "/mensile";
-var BUILD = "2026-11-27 22:08 UTC · 2739f7d"; // static build: "YYYY-MM-DD HH:MM UTC · <commit>"; served by the function: empty
+var BUILD = "2026-12-01 19:05 UTC · ab17f63"; // static build: "YYYY-MM-DD HH:MM UTC · <commit>"; served by the function: empty
 // Every place the project lives (shown in the admin's header menu and on the Gestione page).
 var LINKS = [
   ["Pagine pubbliche", "https://rainycservizi.github.io/rainyc-servizi-app/", "GitHub Pages: il sito di prova principale"],
@@ -752,6 +777,12 @@ var I18N = { en: {
   "Settimana precedente": "Previous week", "Settimana successiva": "Next week", "Settimana": "Week", "Vai": "Go",
   "Comprimi tutto": "Collapse all", "Espandi tutto": "Expand all", "Annulla ultima modifica": "Undo last change",
   "Ripristina colonne": "Reset columns", "Colonne": "Columns", "Ripristina colonne: l'ordine e la larghezza di partenza": "Reset columns: the starting order and width", "Colonne ripristinate.": "Columns reset.",
+  "Cerca…": "Search…", "Cerca nel collaudo": "Search the collaudo", "Cerca in tutte le settimane: titolo, giornalista, rete, edizione, operatore, note": "Search every week: title, journalist, network, edition, operator, notes",
+  "Risultati della ricerca": "Search results", "Scrivere almeno due lettere da cercare.": "Type at least two letters to search.",
+  "Nessuna registrazione per «{0}». Provare con meno parole o con un'altra grafia.": "No entry for “{0}”. Try fewer words or another spelling.",
+  "Registrazioni trovate per «{0}»: {1}.": "Entries found for “{0}”: {1}.", "Qui le prime {0}: aggiungere una parola per restringere.": "The first {0} are listed: add a word to narrow it down.",
+  "Un clic sulla data apre quella settimana e accende la riga.": "Click a date to open that week and light the line.", "Apri la riga N. {0} del {1}": "Open line No. {0} of {1}",
+  "Tutte le parole": "All the words", "Tutte le parole, con una grafia simile": "All the words, with a similar spelling", "Manca una parola": "One word missing",
   "Vai alla riga con questo numero": "Go to the line with this number", "Numero di riga": "Line number", "Numero di riga non valido.": "Invalid line number.", "Ricerca…": "Searching…",
   "Riga {0}: azioni": "Line {0}: actions", "Riga N. {0}": "Line No. {0}", "Numero {0} copiato.": "Number {0} copied.",
   "Sposta al giorno prima ({0})": "Move to the day before ({0})", "Sposta al giorno dopo ({0})": "Move to the day after ({0})", "Sposta a un'altra data": "Move to another date", "Sposta": "Move",
@@ -3018,6 +3049,9 @@ function topsheetRomaXlsx(yearRows, upTo) {
   function findNumero() {
     var n = $("num").value.trim(); if (!n) return;
     if (!/^\d{1,9}$/.test(n)) { setMsg("Numero di riga non valido.", true); return; }
+    goNumero(n);
+  }
+  function goNumero(n) {
     setMsg("Ricerca…");
     api("/api/find?numero=" + n).then(function (r) {
       if (r.status !== 200) { setMsg((r.body && r.body.error) || "Errore.", true); return; }
@@ -3030,6 +3064,73 @@ function topsheetRomaXlsx(yearRows, upTo) {
     }, function (e) { if (e.kind === "auth") { authLost(); return; } setMsg(e.message, true); });
   }
   $("num").addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); ev.stopPropagation(); findNumero(); } });
+  // «Cerca» in the tools bar (Marco, 2026-12-01: "find a piece by trump with jensen huang and open an avid project
+  // from that date"): words from any week of the year, in Titolo, Giornalista, Rete, Richiedente, Operatore and Note;
+  // a near spelling counts (the server, migration 0024). The list leads with the day and ends with the operator: that
+  // is what finds the Avid project. A click opens the row's week and lights the row, by the same path as «N.».
+  var cercaLast = null; // the last answer {q, totale, parole, rows}: repainted when the language changes
+  function openCerca(show) { $("cerca-pop").hidden = !show; $("cerca").setAttribute("aria-expanded", show ? "true" : "false"); }
+  function cercaGroup(r, parole) {
+    if (r.trovate < parole) return "Manca una parola";
+    return r.simili > 0 ? "Tutte le parole, con una grafia simile" : "Tutte le parole";
+  }
+  function paintCerca() {
+    var a = cercaLast, sum = $("cerca-sum"), list = $("cerca-list");
+    sum.textContent = ""; list.textContent = "";
+    if (!a) return;
+    if (!a.rows.length) { sum.textContent = tf("Nessuna registrazione per «{0}». Provare con meno parole o con un'altra grafia.", a.q); return; }
+    var b = document.createElement("b"); b.textContent = tf("Registrazioni trovate per «{0}»: {1}.", a.q, a.totale); sum.appendChild(b);
+    sum.appendChild(document.createTextNode(" " + (a.totale > a.rows.length ? tf("Qui le prime {0}: aggiungere una parola per restringere.", a.rows.length) + " " : "")
+      + t("Un clic sulla data apre quella settimana e accende la riga.")));
+    var groups = {}; a.rows.forEach(function (r) { groups[cercaGroup(r, a.parole)] = true; });
+    var heads = Object.keys(groups).length > 1 || !groups["Tutte le parole"];
+    var tb = document.createElement("table"), thead = document.createElement("thead"), trh = document.createElement("tr");
+    var cols = [t("Data"), "N.", t("Giornalista"), t("Titolo"), t("Rete · Richiedente"), t("Tipo"), t("Durata"), t("Operatore")];
+    cols.forEach(function (x) { var th = document.createElement("th"); th.scope = "col"; th.textContent = x; trh.appendChild(th); });
+    thead.appendChild(trh); tb.appendChild(thead);
+    var body = document.createElement("tbody"), last = "";
+    a.rows.forEach(function (r) {
+      var g = cercaGroup(r, a.parole);
+      if (heads && g !== last) {
+        var gr = document.createElement("tr"); gr.className = "grp"; var gd = document.createElement("td"); gd.colSpan = cols.length; gd.textContent = t(g); gr.appendChild(gd); body.appendChild(gr);
+      }
+      last = g;
+      var tr = document.createElement("tr"); tr.className = "go"; tr.setAttribute("data-n", String(r.numero));
+      var data = String(r.data || ""), td = document.createElement("td"); td.className = "d";
+      var go = document.createElement("button"); go.type = "button"; go.className = "go"; go.textContent = dayShort(data) + "/" + data.slice(0, 4);
+      go.setAttribute("aria-label", tf("Apri la riga N. {0} del {1}", r.numero, dayShort(data) + "/" + data.slice(0, 4)));
+      td.appendChild(go); tr.appendChild(td);
+      var rete = String(r.rete || ""), rich = richiedenteShown(r);
+      [[String(r.numero), "n"], [r.giornalista, ""], [r.titolo, ""], [rich.toLowerCase().indexOf(rete.toLowerCase()) === 0 ? rich : [rete, rich].filter(Boolean).join(" · "), ""],
+        [t(TIPO_LABEL[String(r.categoria || "")] || String(r.categoria || "")), "dim"], [r.durata, "dim"], [r.operatore, "op"]].forEach(function (c) {
+        var x = document.createElement("td"); if (c[1]) x.className = c[1]; x.textContent = c[0] == null ? "" : String(c[0]); tr.appendChild(x);
+      });
+      body.appendChild(tr);
+    });
+    tb.appendChild(body); list.appendChild(tb);
+  }
+  function cerca() {
+    var q = $("cerca").value.trim();
+    if (q.replace(/[^0-9A-Za-zÀ-ÿ]+/g, "").length < 2) { setMsg("Scrivere almeno due lettere da cercare.", true); return; }
+    setMsg("Ricerca…");
+    api("/api/search?q=" + encodeURIComponent(q)).then(function (r) {
+      if (r.status !== 200) { setMsg((r.body && r.body.error) || "Errore.", true); return; }
+      setMsg("");
+      cercaLast = r.body; paintCerca(); openCerca(true);
+      ($("cerca-list").querySelector("button.go") || $("cerca-close")).focus();
+    }, function (e) { if (e.kind === "auth") { authLost(); return; } setMsg(e.message, true); });
+  }
+  $("cerca").addEventListener("keydown", function (ev) {
+    if (ev.key === "Enter") { ev.preventDefault(); ev.stopPropagation(); cerca(); }
+    else if (ev.key === "Escape" && !$("cerca-pop").hidden) { ev.preventDefault(); openCerca(false); }
+  });
+  $("cerca-close").addEventListener("click", function () { openCerca(false); $("cerca").focus(); });
+  $("cerca-pop").addEventListener("keydown", function (ev) { if (ev.key !== "Escape") return; ev.stopPropagation(); openCerca(false); $("cerca").focus(); });
+  $("cerca-list").addEventListener("click", function (ev) {
+    var tr = ev.target.closest && ev.target.closest("tr.go"); if (!tr) return;
+    var n = tr.getAttribute("data-n");
+    openCerca(false); $("num").value = n; goNumero(n);
+  });
   // The week's voided rows under the sheet (screen only, never printed or e-mailed): who cancelled what, when, why,
   // and «Ripristina» on each (Marco, 2026-10-19: every input logged, every cancellation undoable).
   function paintAnnullate(list) {
@@ -3603,6 +3704,7 @@ function topsheetRomaXlsx(yearRows, upTo) {
     if (sheet && $("doc").querySelector("table")) { paintSheet(); applyFold(); } else syncFoldBtn();
     mail.refresh();
     if (!$("export-pop").hidden) { fillNomi(); paintBasket(); refreshCount(); }
+    if (cercaLast) paintCerca();
   });
 
   requireLogin(function () {

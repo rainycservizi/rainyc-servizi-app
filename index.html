@@ -408,7 +408,7 @@ kbd { font:600 11px/1 var(--mono); padding:2px 5px; border:1px solid var(--line2
 </head>
 <body>
 <header class="appbar">
-  <div class="brand" id="brand" title="Built by Caruso · pagina costruita 2026-11-27 22:08 UTC · 2739f7d"><span class="mk">Rai · NY</span><span id="t">RAI NYC Servizi</span><span class="pg" data-i18n>Registrazione</span></div>
+  <div class="brand" id="brand" title="Built by Caruso · pagina costruita 2026-12-01 19:05 UTC · ab17f63"><span class="mk">Rai · NY</span><span id="t">RAI NYC Servizi</span><span class="pg" data-i18n>Registrazione</span></div>
   <nav class="hright" id="hright" aria-label="Pagine">
     <span class="pend" id="pend" hidden></span>
     <button type="button" class="icbtn lang" id="tour-btn" hidden data-i18n-attr="aria-label|title" aria-label="Tutorial: come si compila una registrazione" title="Tutorial: come si compila una registrazione">?</button>
@@ -595,7 +595,7 @@ var PAGE_FORM = "./" || APP_BASE;
 var PAGE_COLLAUDO = "./collaudo.html" || APP_BASE + "/collaudo";
 var PAGE_GESTIONE = "./gestione.html" || APP_BASE + "/gestione";
 var PAGE_MENSILE = "./mensile.html" || APP_BASE + "/mensile";
-var BUILD = "2026-11-27 22:08 UTC · 2739f7d"; // static build: "YYYY-MM-DD HH:MM UTC · <commit>"; served by the function: empty
+var BUILD = "2026-12-01 19:05 UTC · ab17f63"; // static build: "YYYY-MM-DD HH:MM UTC · <commit>"; served by the function: empty
 // Every place the project lives (shown in the admin's header menu and on the Gestione page).
 var LINKS = [
   ["Pagine pubbliche", "https://rainycservizi.github.io/rainyc-servizi-app/", "GitHub Pages: il sito di prova principale"],
@@ -749,6 +749,12 @@ var I18N = { en: {
   "Settimana precedente": "Previous week", "Settimana successiva": "Next week", "Settimana": "Week", "Vai": "Go",
   "Comprimi tutto": "Collapse all", "Espandi tutto": "Expand all", "Annulla ultima modifica": "Undo last change",
   "Ripristina colonne": "Reset columns", "Colonne": "Columns", "Ripristina colonne: l'ordine e la larghezza di partenza": "Reset columns: the starting order and width", "Colonne ripristinate.": "Columns reset.",
+  "Cerca…": "Search…", "Cerca nel collaudo": "Search the collaudo", "Cerca in tutte le settimane: titolo, giornalista, rete, edizione, operatore, note": "Search every week: title, journalist, network, edition, operator, notes",
+  "Risultati della ricerca": "Search results", "Scrivere almeno due lettere da cercare.": "Type at least two letters to search.",
+  "Nessuna registrazione per «{0}». Provare con meno parole o con un'altra grafia.": "No entry for “{0}”. Try fewer words or another spelling.",
+  "Registrazioni trovate per «{0}»: {1}.": "Entries found for “{0}”: {1}.", "Qui le prime {0}: aggiungere una parola per restringere.": "The first {0} are listed: add a word to narrow it down.",
+  "Un clic sulla data apre quella settimana e accende la riga.": "Click a date to open that week and light the line.", "Apri la riga N. {0} del {1}": "Open line No. {0} of {1}",
+  "Tutte le parole": "All the words", "Tutte le parole, con una grafia simile": "All the words, with a similar spelling", "Manca una parola": "One word missing",
   "Vai alla riga con questo numero": "Go to the line with this number", "Numero di riga": "Line number", "Numero di riga non valido.": "Invalid line number.", "Ricerca…": "Searching…",
   "Riga {0}: azioni": "Line {0}: actions", "Riga N. {0}": "Line No. {0}", "Numero {0} copiato.": "Number {0} copied.",
   "Sposta al giorno prima ({0})": "Move to the day before ({0})", "Sposta al giorno dopo ({0})": "Move to the day after ({0})", "Sposta a un'altra data": "Move to another date", "Sposta": "Move",
