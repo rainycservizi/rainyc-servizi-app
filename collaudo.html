@@ -250,6 +250,9 @@ button.ic[data-act=completa] { color:#b86200; font-weight:700; }
 /* month view (Marco, 2026-11-27): the weekly e-mail to Rome stays a week */
 body.vista-mese #email { display:none !important; }
 #vista { height:36px; font-size:14px; }
+/* row order on screen (Marco, 2026-12-03): marked when it is not the sheet's own order */
+#ordine { max-width:11em; }
+#ordine.on { border-color:var(--warn, #b86200); box-shadow:inset 0 0 0 1px var(--warn, #b86200); }
 button.ic[data-act=completa]:hover { color:var(--ok); }
 .rowerr { display:block; color:var(--bad); font-weight:600; font-size:12px; white-space:normal; text-align:right; }
 .rowerr:empty { display:none; }
@@ -447,7 +450,7 @@ tr.r.hit td { animation:hit 2.6s ease-out; }
 <body>
 <div class="top" id="top">
   <header class="appbar">
-    <div class="brand" id="brand" title="Built by Caruso · pagina costruita 2026-12-03 15:45 UTC · fa2683e"><span class="mk">Rai · NY</span><span class="nm">RAI NYC Servizi</span><span class="pg" data-i18n>Collaudo</span></div>
+    <div class="brand" id="brand" title="Built by Caruso · pagina costruita 2026-12-03 16:06 UTC · 497891b"><span class="mk">Rai · NY</span><span class="nm">RAI NYC Servizi</span><span class="pg" data-i18n>Collaudo</span></div>
     <nav class="hright" id="hright" aria-label="Pagine">
       <button type="button" class="icbtn" id="theme" aria-label="Tema" title="Tema" aria-haspopup="menu" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.9 2-2 0-.6-.2-1-.5-1.4-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.2A4.8 4.8 0 0 0 22 9.6C22 5.8 17.5 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1"/><circle cx="10.5" cy="7.5" r="1.1"/><circle cx="15" cy="7.5" r="1.1"/><circle cx="17.5" cy="11.5" r="1.1"/></svg>
@@ -478,6 +481,7 @@ tr.r.hit td { animation:hit 2.6s ease-out; }
       <button type="button" class="btn" id="fold" aria-controls="doc"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="fold-t">Comprimi tutto</span></button>
       <button type="button" class="btn" id="undo" disabled title="Ctrl+Z"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 4L2 7l3 3M2.5 7H10a4 4 0 0 1 0 8H8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="tx" data-i18n>Annulla ultima modifica</span></button>
       <button type="button" class="btn" id="cols-reset" hidden data-i18n-attr="title|aria-label" title="Ripristina colonne: l'ordine e la larghezza di partenza" aria-label="Ripristina colonne"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 3.5h11v9h-11zM6.2 3.5v9M9.8 3.5v9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="tx" data-i18n>Colonne</span></button>
+      <label class="wk" data-i18n-attr="title" title="Ordine delle righe sullo schermo, giorno per giorno. La stampa e l'e-mail per Roma restano nell'ordine del foglio."><span data-i18n>Ordine</span> <select id="ordine"><option value="collaudo" data-i18n>Del foglio</option><option value="giornalista_ora" data-i18n>Per giornalista e orario</option><option value="giornalista" data-i18n>Per giornalista</option><option value="operatore" data-i18n>Per operatore</option><option value="ora" data-i18n>Per orario</option></select></label>
       <label class="wk" data-i18n-attr="title" title="Segno nelle colonne Servizi, Radio, Live, Tappeti, Grezzi"><span data-i18n>Segno</span> <select id="segno"><option value="1">1</option><option value="x">×</option><option value="v">✓</option></select></label>
     </div>
     <span class="msg" id="msg" role="status" aria-live="polite"></span>
@@ -624,7 +628,7 @@ var PAGE_FORM = "./" || APP_BASE;
 var PAGE_COLLAUDO = "./collaudo.html" || APP_BASE + "/collaudo";
 var PAGE_GESTIONE = "./gestione.html" || APP_BASE + "/gestione";
 var PAGE_MENSILE = "./mensile.html" || APP_BASE + "/mensile";
-var BUILD = "2026-12-03 15:45 UTC · fa2683e"; // static build: "YYYY-MM-DD HH:MM UTC · <commit>"; served by the function: empty
+var BUILD = "2026-12-03 16:06 UTC · 497891b"; // static build: "YYYY-MM-DD HH:MM UTC · <commit>"; served by the function: empty
 // Every place the project lives (shown in the admin's header menu and on the Gestione page).
 var LINKS = [
   ["Pagine pubbliche", "https://rainycservizi.github.io/rainyc-servizi-app/", "GitHub Pages: il sito di prova principale"],
@@ -795,7 +799,7 @@ var I18N = { en: {
   "Esporta": "Export",
   "Un giorno, tutto il lavoro come sul collaudo: di tutti, oppure di un giornalista o di un operatore. Esporta quel giorno, oppure aggiungi altri giorni, ognuno con il suo ordine.": "One day, all the work as on the weekly sheet: everyone, or one journalist or one operator. Export that day, or add more days, each with its own order.",
   "Giorno": "Day", "Chi": "Who", "Nome": "Name", "Tutti": "Everyone", "Ordine": "Order",
-  "Come sul collaudo": "As on the weekly sheet", "Per giornalista": "By journalist", "Per giornalista e orario": "By journalist, then time of day", "Per operatore": "By operator", "Per orario": "By time",
+  "Come sul collaudo": "As on the weekly sheet", "Per giornalista": "By journalist", "Per giornalista e orario": "By journalist, then time of day", "Del foglio": "Sheet order", "Ordine delle righe sullo schermo, giorno per giorno. La stampa e l'e-mail per Roma restano nell'ordine del foglio.": "Row order on screen, day by day. The print and the e-mail for Rome keep the sheet's order.", "Per operatore": "By operator", "Per orario": "By time",
   "Aggiungi giorno": "Add day", "Excel": "Excel", "PDF": "PDF", "Excel ({0})": "Excel ({0})", "PDF ({0})": "PDF ({0})",
   "Scegliere un giorno.": "Choose a day.",
   "Nessuna registrazione con questi filtri.": "No entries with these filters.",
@@ -2185,7 +2189,10 @@ function dayKey(r) {
   if (net === "Tappeto") net = PREFIXES.find((p) => String(r.richiedente || "").toLowerCase().startsWith(p.toLowerCase() + " ")) || "RAN";
   const n = NET_ORDER.indexOf(NET_ORDER.includes(net) ? net : String(reteBucket(net)));
   const t = DAY_TYPE_ORDER.indexOf(String(r.categoria || ""));
-  return [del > data ? del : "", min, n < 0 ? NET_ORDER.length : n, t < 0 ? DAY_TYPE_ORDER.length : t];
+  // Before the 9/11 cutover the edition's day is not stored: it is in the Titolo ("dal 29 Trump Iran"). Read it there.
+  const said = del ? null : stripDel(String(r.titolo || ""), data);
+  const later = del > data ? del : said && said.giorno > data ? said.giorno : "";
+  return [later, min, n < 0 ? NET_ORDER.length : n, t < 0 ? DAY_TYPE_ORDER.length : t];
 }
 
 /**
@@ -2820,9 +2827,20 @@ function topsheetRomaXlsx(yearRows, upTo) {
       if (en && en !== td.textContent) both(td, en);
     });
   }
+  // ---- row order on screen (Marco, 2026-12-03: "the ability to sort in the collaudo page without exporting") ----
+  // The same orders as «Esporta», day by day (sortExport), saved in this browser. Screen only: the print and the
+  // e-mail are Rome's sheet, always in the sheet's own order; sheet.rows and weekCache stay in that order too.
+  var ORD_KEY = "rainyc.collaudo.ordine", ordine = "collaudo";
+  try { var ord0 = localStorage.getItem(ORD_KEY); if (EXPORT_SORTS.indexOf(ord0) >= 0) ordine = ord0; } catch (e) { /* blocked: the sheet's order */ }
+  function viewRows() {
+    if (printing || ordine === "collaudo") return sheet.rows;
+    var days = [], by = {};
+    sheet.rows.forEach(function (r) { var d = String(r.data || ""); if (!by[d]) { by[d] = []; days.push(d); } by[d].push(r); });
+    return days.reduce(function (all, d) { return all.concat(sortExport(by[d], ordine)); }, []);
+  }
   function paintSheet() {
     closeMenu();
-    $("doc").innerHTML = renderCollaudo(sheet.w, sheet.rows, sheet.gen, sheet.trips, { mese: sheet.mese || "" }); // always Italian: the print is Rome's; localizeSheet adds the English screen copy
+    $("doc").innerHTML = renderCollaudo(sheet.w, viewRows(), sheet.gen, sheet.trips, { mese: sheet.mese || "" }); // always Italian: the print is Rome's; localizeSheet adds the English screen copy
     localizeSheet();
     if (!printing) applyCols(); // this browser's column order and widths: screen only
     $("doc").appendChild(paintAnnullate(sheet.annullate));
@@ -3747,6 +3765,17 @@ function topsheetRomaXlsx(yearRows, upTo) {
     if (n0 && p0 && p0.then) p0.then(function () { flashRow(n0); });
   });
   // Mark in the tally columns: 1 / × / ✓, remembered per browser (rainyc.segno); 1 by default (Marco, 2026-10-30).
+  (function () {
+    var sel = $("ordine");
+    function mark() { sel.value = ordine; sel.classList.toggle("on", ordine !== "collaudo"); }
+    mark();
+    sel.addEventListener("change", function () {
+      ordine = EXPORT_SORTS.indexOf(sel.value) >= 0 ? sel.value : "collaudo";
+      try { localStorage.setItem(ORD_KEY, ordine); } catch (e) { /* blocked: this view only */ }
+      mark();
+      if (sheet && sheetTable()) { paintSheet(); applyFold(); }
+    });
+  })();
   (function () { var sel = $("segno"); var v = null; try { v = localStorage.getItem("rainyc.segno"); } catch (e) { /* blocked */ } if (v !== "x" && v !== "v") v = "1"; document.documentElement.setAttribute("data-segno", v); sel.value = v; sel.addEventListener("change", function () { document.documentElement.setAttribute("data-segno", sel.value); try { localStorage.setItem("rainyc.segno", sel.value); } catch (e) { /* blocked */ } }); })();
   document.addEventListener("rainyc:auth-lost", function () { $("doc").innerHTML = ""; sheet = null; loadedOnce = false; $("tools").hidden = true; });
 })();
