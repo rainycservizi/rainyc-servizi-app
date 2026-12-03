@@ -447,7 +447,7 @@ tr.r.hit td { animation:hit 2.6s ease-out; }
 <body>
 <div class="top" id="top">
   <header class="appbar">
-    <div class="brand" id="brand" title="Built by Caruso · pagina costruita 2026-12-01 19:05 UTC · ab17f63"><span class="mk">Rai · NY</span><span class="nm">RAI NYC Servizi</span><span class="pg" data-i18n>Collaudo</span></div>
+    <div class="brand" id="brand" title="Built by Caruso · pagina costruita 2026-12-03 15:45 UTC · fa2683e"><span class="mk">Rai · NY</span><span class="nm">RAI NYC Servizi</span><span class="pg" data-i18n>Collaudo</span></div>
     <nav class="hright" id="hright" aria-label="Pagine">
       <button type="button" class="icbtn" id="theme" aria-label="Tema" title="Tema" aria-haspopup="menu" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.9 2-2 0-.6-.2-1-.5-1.4-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.2A4.8 4.8 0 0 0 22 9.6C22 5.8 17.5 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.1"/><circle cx="10.5" cy="7.5" r="1.1"/><circle cx="15" cy="7.5" r="1.1"/><circle cx="17.5" cy="11.5" r="1.1"/></svg>
@@ -565,7 +565,8 @@ tr.r.hit td { animation:hit 2.6s ease-out; }
     <div class="fld">
       <label for="ex-sort" data-i18n>Ordine</label>
       <select id="ex-sort">
-        <option value="giornalista" selected data-i18n>Per giornalista</option>
+        <option value="giornalista_ora" selected data-i18n>Per giornalista e orario</option>
+        <option value="giornalista" data-i18n>Per giornalista</option>
         <option value="collaudo" data-i18n>Come sul collaudo</option>
         <option value="operatore" data-i18n>Per operatore</option>
         <option value="ora" data-i18n>Per orario</option>
@@ -623,7 +624,7 @@ var PAGE_FORM = "./" || APP_BASE;
 var PAGE_COLLAUDO = "./collaudo.html" || APP_BASE + "/collaudo";
 var PAGE_GESTIONE = "./gestione.html" || APP_BASE + "/gestione";
 var PAGE_MENSILE = "./mensile.html" || APP_BASE + "/mensile";
-var BUILD = "2026-12-01 19:05 UTC · ab17f63"; // static build: "YYYY-MM-DD HH:MM UTC · <commit>"; served by the function: empty
+var BUILD = "2026-12-03 15:45 UTC · fa2683e"; // static build: "YYYY-MM-DD HH:MM UTC · <commit>"; served by the function: empty
 // Every place the project lives (shown in the admin's header menu and on the Gestione page).
 var LINKS = [
   ["Pagine pubbliche", "https://rainycservizi.github.io/rainyc-servizi-app/", "GitHub Pages: il sito di prova principale"],
@@ -794,7 +795,7 @@ var I18N = { en: {
   "Esporta": "Export",
   "Un giorno, tutto il lavoro come sul collaudo: di tutti, oppure di un giornalista o di un operatore. Esporta quel giorno, oppure aggiungi altri giorni, ognuno con il suo ordine.": "One day, all the work as on the weekly sheet: everyone, or one journalist or one operator. Export that day, or add more days, each with its own order.",
   "Giorno": "Day", "Chi": "Who", "Nome": "Name", "Tutti": "Everyone", "Ordine": "Order",
-  "Come sul collaudo": "As on the weekly sheet", "Per giornalista": "By journalist", "Per operatore": "By operator", "Per orario": "By time",
+  "Come sul collaudo": "As on the weekly sheet", "Per giornalista": "By journalist", "Per giornalista e orario": "By journalist, then time of day", "Per operatore": "By operator", "Per orario": "By time",
   "Aggiungi giorno": "Add day", "Excel": "Excel", "PDF": "PDF", "Excel ({0})": "Excel ({0})", "PDF ({0})": "PDF ({0})",
   "Scegliere un giorno.": "Choose a day.",
   "Nessuna registrazione con questi filtri.": "No entries with these filters.",
@@ -2130,11 +2131,11 @@ ${groups.join("\n")}
 // An extract of one or more days (Marco, 2026-11-25): everything the collaudo shows for that day (lives, servizi,
 // radio, tappeti, grezzi, interviste), for everyone or for one journalist or one operator, each day in its own
 // order, then Excel or a print (PDF). No type is ever left out. Rome's weekly print is unchanged.
-const EXPORT_SORTS = ["collaudo", "giornalista", "operatore", "ora"];
+const EXPORT_SORTS = ["collaudo", "giornalista", "giornalista_ora", "operatore", "ora"];
 // «#» counts the lines of the extract, 1, 2, 3… across the whole export (Marco, 2026-11-27: "at a glance … a proper count").
 const EXPORT_COLS = ["#", "Data", "N.", "Titolo", "Giornalista", "Richiedente", "Rete", "Durata", "Tipo", "Mezzo", "Operatore"];
 const TIPO_LABEL = { pezzo: "Servizio", radio: "Radio", live: "Live", tappeto: "Tappeto", grezzo: "Grezzo", intervista: "Intervista" };
-const SORT_LABEL = { collaudo: "come sul collaudo", giornalista: "per giornalista", operatore: "per operatore", ora: "per orario" };
+const SORT_LABEL = { collaudo: "come sul collaudo", giornalista: "per giornalista", giornalista_ora: "per giornalista e orario", operatore: "per operatore", ora: "per orario" };
 
 /**
  * Every row of one day, whatever its type; only one journalist or one operator when a name is set.
@@ -2167,6 +2168,26 @@ function firstRank(r) {
   return i < 0 ? FIRST_GIORNALISTI.length : i;
 }
 
+// "Per giornalista e orario", the default order of the extract (Marco, 2026-12-03: the producers' day sheet, "starting with the earliest hours … then
+// afterwards, the servizi for domani"): each journalist's rows follow the working day. First the editions on air that
+// day, by air time in Italy (Tg2 Ore 13 … RAN Ore 16 … Tg1 Ore 20 … Tg1 Notte), then the pieces made for a later day
+// («del»), by that day and air time (Tg1 Ore 8, Tg2 Ore 8:30, Tg3 Ore 12 Milano…). Inside one edition: tappeto, live,
+// servizio, radio. A row with no hour (grezzo, a programme) closes its own day. The hour is read as editors type it
+// ("Tg1 1330", "Tg2 13": editionKey), never from a fixed list: the air times move.
+const NO_HOUR = 48 * 60;
+const DAY_TYPE_ORDER = ["tappeto", "live", "pezzo", "radio"];
+/** @param {Record<string, unknown>} r @returns {Array<string|number>} */
+function dayKey(r) {
+  const data = String(r.data || ""), del = String(r.edizione_del || "");
+  const k = editionKey(r.richiedente);
+  const min = /^t\d+$/.test(k) ? Number(k.slice(1)) : k.includes("notte") ? 24 * 60 : k.includes("mattin") ? 7 * 60 : NO_HOUR;
+  let net = String(r.rete || "");
+  if (net === "Tappeto") net = PREFIXES.find((p) => String(r.richiedente || "").toLowerCase().startsWith(p.toLowerCase() + " ")) || "RAN";
+  const n = NET_ORDER.indexOf(NET_ORDER.includes(net) ? net : String(reteBucket(net)));
+  const t = DAY_TYPE_ORDER.indexOf(String(r.categoria || ""));
+  return [del > data ? del : "", min, n < 0 ? NET_ORDER.length : n, t < 0 ? DAY_TYPE_ORDER.length : t];
+}
+
 /**
  * Order for one extract. `collaudo` is the sheet's reading order; the others keep that order as the tie-break.
  * Without `slots` the rows are taken as already in the sheet's order (GET /api/collaudo sends them so), and stay so.
@@ -2183,6 +2204,11 @@ function sortExport(rows, sort, slots) {
   const name = (r, k) => String(r[k] || "").toLocaleLowerCase("it");
   const copy = base.slice();
   if (kind === "giornalista") copy.sort((a, b) => firstRank(a) - firstRank(b) || name(a, "giornalista").localeCompare(name(b, "giornalista"), "it") || tie(a, b));
+  else if (kind === "giornalista_ora") {
+    const dk = new Map(base.map((r) => [r, dayKey(r)]));
+    const day = (a, b) => { const x = dk.get(a), y = dk.get(b); for (let i = 0; i < x.length; i++) { if (x[i] < y[i]) return -1; if (x[i] > y[i]) return 1; } return 0; };
+    copy.sort((a, b) => firstRank(a) - firstRank(b) || name(a, "giornalista").localeCompare(name(b, "giornalista"), "it") || day(a, b) || tie(a, b));
+  }
   else if (kind === "operatore") copy.sort((a, b) => name(a, "operatore").localeCompare(name(b, "operatore"), "it") || tie(a, b));
   else copy.sort((a, b) => slotMinutes(String(a.richiedente || "")) - slotMinutes(String(b.richiedente || "")) || tie(a, b));
   return copy;
@@ -2233,7 +2259,7 @@ function daysOfMonth(ym) {
  * @param {{mese:string, chi?:string, nome?:string, tipo?:string, sort?:string}} spec
  */
 function monthExport(rows, spec) {
-  return daysOfMonth(spec.mese).flatMap((d) => sortExport(filterExport(rows, Object.assign({}, spec, { data: d })), spec.sort || "giornalista"));
+  return daysOfMonth(spec.mese).flatMap((d) => sortExport(filterExport(rows, Object.assign({}, spec, { data: d })), spec.sort || "giornalista_ora"));
 }
 /** Day numbers of the month with no row in `list` (only days up to `today`, when given). */
 function emptyDays(list, ym, today) {
@@ -3445,7 +3471,7 @@ function topsheetRomaXlsx(yearRows, upTo) {
   }
   function screenSlice(spec, n) {
     var who = spec.nome ? t(spec.chi) + " " + (spec.chi === "operatore" ? t(spec.nome) : spec.nome) : t("tutti");
-    var ord = t({ collaudo: "Come sul collaudo", giornalista: "Per giornalista", operatore: "Per operatore", ora: "Per orario" }[spec.sort] || "Come sul collaudo");
+    var ord = t({ collaudo: "Come sul collaudo", giornalista: "Per giornalista", giornalista_ora: "Per giornalista e orario", operatore: "Per operatore", ora: "Per orario" }[spec.sort] || "Come sul collaudo");
     var pick = listOf(spec.reti).concat(listOf(spec.tipo).map(function (k) { return t({ pezzo: "Servizi", radio: "Radio", live: "Live", tappeto: "Tappeti", grezzo: "Grezzi" }[k] || k); })).join(", ");
     return fmtDay(spec.data) + " · " + who + (pick ? " · " + pick : "") + " · " + ord + " · " + n;
   }
