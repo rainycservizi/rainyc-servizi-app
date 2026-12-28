@@ -408,7 +408,7 @@ kbd { font:600 11px/1 var(--mono); padding:2px 5px; border:1px solid var(--line2
 </head>
 <body>
 <header class="appbar">
-  <div class="brand" id="brand" title="Built by Caruso · pagina costruita 2026-12-03 16:06 UTC · 497891b"><span class="mk">Rai · NY</span><span id="t">RAI NYC Servizi</span><span class="pg" data-i18n>Registrazione</span></div>
+  <div class="brand" id="brand" title="Built by Caruso · pagina costruita 2026-12-28 16:16 UTC · e1ddd77"><span class="mk">Rai · NY</span><span id="t">RAI NYC Servizi</span><span class="pg" data-i18n>Registrazione</span></div>
   <nav class="hright" id="hright" aria-label="Pagine">
     <span class="pend" id="pend" hidden></span>
     <button type="button" class="icbtn lang" id="tour-btn" hidden data-i18n-attr="aria-label|title" aria-label="Tutorial: come si compila una registrazione" title="Tutorial: come si compila una registrazione">?</button>
@@ -595,7 +595,7 @@ var PAGE_FORM = "./" || APP_BASE;
 var PAGE_COLLAUDO = "./collaudo.html" || APP_BASE + "/collaudo";
 var PAGE_GESTIONE = "./gestione.html" || APP_BASE + "/gestione";
 var PAGE_MENSILE = "./mensile.html" || APP_BASE + "/mensile";
-var BUILD = "2026-12-03 16:06 UTC · 497891b"; // static build: "YYYY-MM-DD HH:MM UTC · <commit>"; served by the function: empty
+var BUILD = "2026-12-28 16:16 UTC · e1ddd77"; // static build: "YYYY-MM-DD HH:MM UTC · <commit>"; served by the function: empty
 // Every place the project lives (shown in the admin's header menu and on the Gestione page).
 var LINKS = [
   ["Pagine pubbliche", "https://rainycservizi.github.io/rainyc-servizi-app/", "GitHub Pages: il sito di prova principale"],
@@ -1492,7 +1492,7 @@ function morningEdition(rich) {
 
 // ---- Rules shared by the form and the function (Marco, 2026-11-17) ----
 
-const LIVE_MEZZI = ["270", "268", "LiveU", "LiveU/270", "LiveU/268", "Eurovision"];
+const LIVE_MEZZI = ["270", "268", "LiveU", "LiveU/270", "LiveU/268", "Eurovision", "Zoom"];
 /**
  * The row's type as the database derives it: the form's switches first, then GR -> radio, a live link -> live, else pezzo.
  * @param {{tappeto?: boolean, grezzo?: boolean, intervista?: boolean, rete?: string|null, mezzo?: string|null}} p
@@ -1713,7 +1713,7 @@ function parseToSeconds(s) {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
   var form = $("f");
-  var LIVE_MEZZI = ["270", "268", "LiveU", "LiveU/270", "LiveU/268", "Eurovision"];
+  var LIVE_MEZZI = ["270", "268", "LiveU", "LiveU/270", "LiveU/268", "Eurovision", "Zoom"];
   var PREFIXED = ["Tg1", "Tg2", "Tg3", "GR"];           // slots stored as "<Rete> <slot>", shown without the prefix
 
   var LABEL = { salvato: "Salvato", attesa: "In attesa di sincronizzazione", sincronizzato: "Sincronizzato", errore: "Errore di sincronizzazione" };
